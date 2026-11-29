@@ -40,7 +40,7 @@ Phase 1 — review (read-only)
 - [ ] Work out the merge order
 - [ ] Write the report, and stop
 Phase 2 — apply (only what the person approved)
-- [ ] For each approved modification: liveness check, claim, change, verify, push, release
+- [ ] For each approved modification: liveness check (asking the person about stale evidence), claim, change, verify, push, then finish or release the claim
 - [ ] Record the review: startReview, then each verdict, and each decision left for the person
 - [ ] Write each answer into its issue, then record it in the log
 - [ ] Record each correction the person made
@@ -104,15 +104,18 @@ Carry out what the person approved, item by item, and nothing they did not. An a
 
 ### Modify a pull request
 
-1. **Check that no session is live on it**, with the four-row table in `night-shift-worker`'s *Before you start*: a claim on the issue inside six hours that is not released or stood down, a check run in progress, or a push, comment or review inside six hours. If one is, do not push. Report it, and leave the modification for when the session has stopped.
-2. **Claim the issue** the way a worker does, with a token of your own: `Night shift: claimed (<token>).` A dispatch that arrives while you work then stands down instead of pushing a second fix.
+1. **Check that no session is live on it**, with the four-row table in `night-shift-worker`'s *Before you start*: a claim on the issue inside six hours that is not released, stood down or finished, a check run in progress, or a push, comment or review inside six hours that the most recent `finished` claim does not cover, as *What a finished claim covers* there says. If one is, do not push yet.
+   - **A check run in progress** stops you. Report it, and leave the modification for when it has finished.
+   - **Otherwise, ask the person.** The six-hour window errs long because, for a duplicate dispatch, waiting costs one sweep; here it blocks a change the person has already approved, and they may know the session has ended. Show them each piece of evidence, with its time and link, and ask whether the session behind it has ended. If they say it has not, or do not answer, report it and leave the modification. If they confirm it has, go on to step 2.
+   - **The confirmation covers only the evidence you showed.** At the re-read in step 2, any other live claim, or any activity you did not show them, still stops you. A claim they confirmed ended does not make you stand down for being older than yours. Confirming changes nothing about what you write: phase 2 still makes only the modification the person approved. A worker has no such override, because no person is there to confirm.
+2. **Claim the issue** the way a worker does, with a token of your own: `Night shift: claimed (<token>).` A dispatch that arrives while you work then stands down instead of pushing a second fix. Re-read the issue's comments and the pull request. If another run's live claim is older than yours, and it is not one the person confirmed ended in step 1, stand down: edit your claim to `stood down`, report it, and push nothing.
 3. **Check out the pull request's branch as it stands**, after `git fetch origin`. Push to that branch and no other, and never open a second pull request for the issue.
 4. **If the change alters what the issue asks for, change the issue first**, under `refining-issues`. The next worker to read this branch checks its diff against the issue's acceptance and nothing else, so an issue and a branch that disagree is a branch a worker will try to put back.
 5. **Make the change**, held to the same rules as the worker's: a regression test where behaviour changes, that fails before on the old behaviour and can fail for a reason other than an edit to what it quotes, and no test totals in prose.
 6. **Run every command under `## Verification commands` green**, in order, before you push.
 7. **Push, then confirm CI ran on the new head by its `event`**, as `night-shift-worker`'s `stacking.md` describes.
 8. **Comment on the pull request** saying what you changed and which clause or check it answers.
-9. **Release the claim**: edit it to `Night shift: claimed (<token>), released.`
+9. **End the claim.** If you pushed, edit it to `Night shift: claimed (<token>), finished at <head sha>.`, with the head read individually after step 8's comment, so your own push and comment do not block your next change to this pull request. If you claimed and pushed nothing, edit it to `Night shift: claimed (<token>), released.`
 
 **Never rewrite history on a worker branch.** Bring a lower layer's changes into an upper one with a merge, not a rebase, so nothing needs a force push. A rewritten branch is one any session that holds a checkout of it can no longer push to. A registered stack is the one exception you do not cause: the host rebases its upper layers itself after each merge, so check out such a branch afresh after one.
 

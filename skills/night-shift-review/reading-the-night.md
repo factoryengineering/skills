@@ -31,8 +31,8 @@ A row means the worker is still running or stopped without recording. The hostin
 
 | What the hosting platform shows for the issue | What it means | Report it as |
 |---|---|---|
-| A live claim, a check run in progress, or a push inside six hours | The worker is still running | Running; nothing to do |
-| A worker pull request, and no live session | The worker opened it and did not record it, **or** it predates this dispatch and the worker found it and stopped | A pull request to review like any other. An outcome you may record in phase 2 only if *Tying an artifact to its dispatch*, below, holds |
+| A live claim, a check run in progress, or a push, comment or review inside six hours that the most recent `finished` claim does not cover, as *What a finished claim covers* in `night-shift-worker`'s `SKILL.md` tests it | The worker is still running | Running; nothing to do |
+| A worker pull request, and no live session, including one whose claim is `finished` | The worker opened it and did not record it, **or** it predates this dispatch and the worker found it and stopped | A pull request to review like any other. An outcome you may record in phase 2 only if *Tying an artifact to its dispatch*, below, holds |
 | A `question` label and the worker's question comment | The worker asked and did not record it, or the question predates this dispatch | A question for the person. An outcome you may record only under the same rule |
 | A released claim and nothing else | The worker stopped without a pull request or a question | A finding: what its claim comment and the issue's latest comments say |
 | Nothing at all | The worker never started, or never claimed | A finding: name the session id the dispatch recorded |
