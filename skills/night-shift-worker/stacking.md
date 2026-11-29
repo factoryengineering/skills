@@ -33,7 +33,7 @@ A missing branch looks the same whether its worker has not pushed yet or no work
 
 A lower layer can gain a commit after you branched from it, most often a fix from its own review round. Merge it in: `git merge origin/<lower branch>`, keeping your layer's own change where the two conflict, then check that `git diff origin/<lower branch> HEAD` shows your layer's change and nothing else. **Never rebase onto the new head and force-push.** The layers above yours were cut from your pre-rebase head, so every one of them would hold commits the rebase rewrote: each goes silently conflicted, and CI cannot run on it. That silence reads like a missing `synchronize` event, and it is not one.
 
-After the merge, confirm CI ran on your layer by its `event`, below. A layer above yours needs no attention now: when your layer merges, the host restacks it.
+After the merge, confirm CI ran on your layer by its `event`, below. A layer above yours needs nothing from you. As the stack merges, the morning review brings each layer above up to date, including one that a restack strands, as *The layer above a restacked one* in `night-shift-review`'s `merging.md` says.
 
 ## Registering the stack
 
