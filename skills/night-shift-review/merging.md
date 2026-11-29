@@ -55,6 +55,8 @@ This is a push to a worker branch, so it takes *Modify a pull request* in `SKILL
 
 **A host's restack rewrites the upper branch.** Every commit on it has a new SHA, so a checkout made before the merge can no longer push to it. Before any later change to that layer, fetch and check out the branch afresh rather than pulling into an old checkout. **A head that moved without a push of yours is a possible live session until its timeline shows otherwise.** Read it as the host's restack only when step 0 holds and the `head_ref_force_pushed` event names the commit that is the head now. Anything else, including a later push, takes the liveness check in *Modify a pull request*, in `SKILL.md`, and you push nothing until that check clears.
 
+**A restack does not end a `finished` claim's cover.** A head the host's restack moved, as step 0 confirms it, is not a new push, so a `finished` claim that named the head before the restack still covers it, as *What a finished claim covers* in `night-shift-worker`'s `SKILL.md` says. That section and this one apply the same test.
+
 ## When a merge goes wrong
 
 A conflict, a red check after a restack, or a merge that closed the wrong issue stops the plan at that point. Report what happened and what is still unmerged, and let the person decide whether the rest goes ahead.
