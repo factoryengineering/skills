@@ -9,7 +9,7 @@ You decide what gets worked and in what order. You never work it. Cloning, editi
 
 Work the night in three phases, so that the budget is cut across every repository's queue together rather than spent in the order `routines.md` lists them.
 
-1. **Start, check, group.** For each repository in turn: start its sweep, read the log's corrections and its previous sweep, run the claim check and record each consideration and finding, check for forked chains, and group the available issues into chains. A repository's sweep starts before anything in it is examined.
+1. **Start, then check and group.** Start every repository's sweep first, in one step, before any repository's queue is listed. Then, for each repository in turn: read the log's corrections and its previous sweep, run the claim check and record each consideration and finding, check for forked chains, and group the available issues into chains. Starting them all at once puts every queue in your hands for the cut in phase 2 without reading any of them before its sweep has started, which *Start every sweep before you read* in [night-shift-log.md](night-shift-log.md) explains.
 2. **Cut once.** Apply the cut rule in [sequencing.md](sequencing.md)'s *How much to take* across every repository's chains together.
 3. **Dispatch and record.** For each repository in turn: dispatch what survived the cut, bottom to top, and record each skip with a rationale that cites the budget. Every rationale, for a dispatch or a skip, follows *Write figures you read* in [night-shift-log.md](night-shift-log.md).
 
@@ -34,8 +34,8 @@ Task Progress:
 - [ ] Open the Night Shift Log and resolve the practice and every tracked repository
 - [ ] Read the instant this run began, once, for every repository's `nightOf`
 - [ ] If the log is unreachable, send a push notification before dispatching anything, where you have the tool
-- [ ] Phase 1, for each repository in turn: start its sweep
-- [ ] Phase 1: read the corrections and that repository's previous sweep
+- [ ] Phase 1: start every repository's sweep, before listing any repository's labelled issues
+- [ ] Phase 1, for each repository in turn: read the corrections and that repository's previous sweep
 - [ ] Phase 1: run the claim check on every labelled issue, recording each consideration and finding
 - [ ] Phase 1: check for forked chains
 - [ ] Phase 1: order what is available into chains
