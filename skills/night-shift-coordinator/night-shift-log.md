@@ -11,7 +11,7 @@ This file is mechanics. The log is not an epilogue: you open it before the claim
 You perform steps 1 to 5. The worker performs 6, in its own session, after yours has ended. A person performs 7 in the morning, through `night-shift-review`.
 
 1. **`practicesForAdministrator`** — the entry point, before the claim check. Find the repository whose current name matches the one you are sweeping and take its reference, and take the practice's reference too.
-2. **`startNightlySweep`** — once per repository, for every repository in one step, before any repository's queue is listed, any branch is read or any claim is checked. *Start every sweep before you read* and *File the sweep under tonight's night*, below, say why and what to pass.
+2. **`startNightlySweep`** — once per repository, for every repository in one step, before any repository's queue is listed, any other branch is read or any claim is checked. The one read before it is the default branch's head SHA, which it takes as `headCommit`. *Start every sweep before you read* and *File the sweep under tonight's night*, below, say why and what to pass.
 3. **The corrections view, and the previous sweep's considerations** by way of the sweeps view, before you sequence.
 4. **`considerIssue`**, then exactly one finding action, matching what the claim check turned up.
 5. **`dispatchWork` or `skipIssue`.** Creating the fact *is* the decision; there is no decision value to set.
@@ -28,7 +28,7 @@ More than one match is also a stop. Two practices, or two repositories carrying 
 
 **A sweep's `startedAt` bounds the reads it records.** `startNightlySweep` stamps the sweep with the moment it is called, and that stamp is the record's claim about when its view of the queue was taken. The morning review relies on it: `night-shift-review`'s *Tying an artifact to its dispatch* credits a pull request or a question to a dispatch only when the artifact's `created_at`, or the question's time, is later than the dispatch's sweep's `startedAt`. A read taken before `startedAt` makes the record claim a fresher view than the run had, and an artifact created in the gap sits in no read the record admits to.
 
-So nothing in a repository is read before that repository's sweep has started: not its labelled issues, not its branches, not its claims. Phase 2's cut wants every queue in hand, and that is no reason to read early. Start every repository's sweep in one step, after you have read the instant for `nightOf` and before you list any queue, and the cut has every queue without breaking the order.
+So nothing in a repository is read before that repository's sweep has started: not its labelled issues, not its branches, not its claims. **The one exception is the default branch's head SHA**, which `startNightlySweep` takes as `headCommit` and so must be read before it. Read it from the hosting API immediately before the call, and read nothing else with it. It records where the sweep started from, not what was in the queue, and nothing in the review ties an artifact to it. Phase 2's cut wants every queue in hand, and that is no reason to read early. Start every repository's sweep in one step, after you have read the instant for `nightOf` and before you list any queue, and the cut has every queue without breaking the order.
 
 ## File the sweep under tonight's night
 
