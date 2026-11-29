@@ -25,7 +25,7 @@ A missing branch looks the same whether its worker has not pushed yet or no work
 |---|---|---|
 | A live claim | Its worker is running and has not pushed yet | Re-check inside the window, as above. |
 | A claim edited to `released` since your first look, or since its dispatch | Its worker stopped without a pull request, and no branch is coming | Stop now: step 5 for #M, step 6 for a dependency. Name the released claim. |
-| No live claim 15 minutes after your first look, whether none was posted or every one is stood down, finished or more than six hours old | No worker started | Stop now, the same way. Name each claim you read and its state, or say that none was posted. |
+| No live claim 15 minutes after your first look, whether none was posted or every one is stood down, finished or more than six hours old | No worker is running, and none is coming | Stop now, the same way. Name each claim you read and its state, or say that none was posted. |
 
 **At your first look, no claim is normal.** The lower and upper workers are fired seconds apart, and a session takes minutes to start and claim. That is what the 15 minutes is for. Too short strands a lower worker that started slowly, and too long only costs the wait this check exists to cut, so err long. The 90-minute window is unchanged: a live claim gets all of it.
 
