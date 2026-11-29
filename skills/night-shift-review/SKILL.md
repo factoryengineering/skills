@@ -128,7 +128,7 @@ Read **[night-shift-log.md](night-shift-log.md)**.
 
 ### After each merge
 
-The person merges. After each one, before the next, follow *After each merge* in **[merging.md](merging.md)**. A registered stack retargets and rebases its next layer on its own, so there you confirm it did, from the layer's base and its timeline. For an unregistered chain, retarget the next layer up to the default branch if the host has not and bring the default branch into it. Either way, confirm its CI by `event`, re-read mergeability per pull request, and confirm the merged pull request's issue closed.
+The person merges. After each one, before the next, follow *After each merge* in **[merging.md](merging.md)**. A registered stack retargets and rebases its next layer on its own, so there you confirm it did, from the layer's base and its timeline. For an unregistered chain, retarget the next layer up to the default branch if the host has not and bring the default branch into it. Either way, confirm its CI by `event`, re-read mergeability per pull request, and confirm the merged pull request's issue closed. In a registered stack, check the layer above the restacked one, which conflicts when it merged that layer's old head in, and merge the new head into it before the next merge.
 
 ---
 
